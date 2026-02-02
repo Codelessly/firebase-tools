@@ -56,10 +56,10 @@ export function getGlobalDefaultAccount(): Account | undefined {
     return undefined;
   }
 
-  return {
-    user,
-    tokens,
-  };
+  // return {
+  //   user,
+  //   tokens,
+  // };
 }
 
 /**
