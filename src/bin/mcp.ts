@@ -46,6 +46,8 @@ Options:
                             If specified, auto-detection is disabled for other features.
   --tools <tools>           Comma-separated list of specific tools to enable. Disables
                             auto-detection entirely.
+  --force-adc               Force use of Application Default Credentials instead of
+                            cached user credentials.
   -h, --help                Show this help message.
 `;
 
@@ -59,6 +61,7 @@ export async function mcp(): Promise<void> {
       "generate-prompt-list": { type: "boolean", default: false },
       "generate-resource-list": { type: "boolean", default: false },
       help: { type: "boolean", default: false, short: "h" },
+      "force-adc": { type: "boolean", default: false },
     },
     allowPositionals: true,
   });
@@ -83,6 +86,9 @@ export async function mcp(): Promise<void> {
   if (earlyExit) return;
 
   process.env.IS_FIREBASE_MCP = "true";
+  if (values["force-adc"]) {
+    process.env.FIREBASE_FORCE_ADC = "true";
+  }
   useFileLogger();
   const activeFeatures = (values.only || "")
     .split(",")

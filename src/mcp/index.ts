@@ -335,7 +335,7 @@ export class FirebaseMcpServer {
     await Promise.all([this.detectActiveFeatures(), this.detectProjectRoot()]);
     const hasActiveProject = !!(await this.getProjectId());
     await this.trackGA4("mcp_list_tools");
-    const skipAutoAuthForStudio = isFirebaseStudio();
+    const skipAutoAuthForStudio = process.env.FIREBASE_FORCE_ADC ? false : isFirebaseStudio();
     this.logger.debug(`skip auto-auth in studio environment: ${skipAutoAuthForStudio}`);
     const availableTools = await this.getAvailableTools();
     return {
@@ -373,7 +373,7 @@ export class FirebaseMcpServer {
 
     // Check if the user is logged in.
     // Check if the user is logged in.
-    const skipAutoAuthForStudio = isFirebaseStudio();
+    const skipAutoAuthForStudio = process.env.FIREBASE_FORCE_ADC ? false : isFirebaseStudio();
     const accountEmail = await this.getAuthenticatedUser(skipAutoAuthForStudio);
     if (tool.mcp._meta?.requiresAuth && !accountEmail) {
       return mcpAuthError(skipAutoAuthForStudio);
@@ -401,7 +401,7 @@ export class FirebaseMcpServer {
     await Promise.all([this.detectActiveFeatures(), this.detectProjectRoot()]);
     const hasActiveProject = !!(await this.getProjectId());
     await this.trackGA4("mcp_list_prompts");
-    const skipAutoAuthForStudio = isFirebaseStudio();
+    const skipAutoAuthForStudio = process.env.FIREBASE_FORCE_ADC ? false : isFirebaseStudio();
     return {
       prompts: (await this.getAvailablePrompts()).map((p) => ({
         name: p.mcp.name,
@@ -431,7 +431,7 @@ export class FirebaseMcpServer {
     let projectId = await this.getProjectId();
     projectId = projectId || "";
 
-    const skipAutoAuthForStudio = isFirebaseStudio();
+    const skipAutoAuthForStudio = process.env.FIREBASE_FORCE_ADC ? false : isFirebaseStudio();
     const accountEmail = await this.getAuthenticatedUser(skipAutoAuthForStudio);
 
     const isBillingEnabled = projectId ? await checkBillingEnabled(projectId) : false;
@@ -472,7 +472,7 @@ export class FirebaseMcpServer {
     let projectId = await this.getProjectId();
     projectId = projectId || "";
 
-    const skipAutoAuthForStudio = isFirebaseStudio();
+    const skipAutoAuthForStudio = process.env.FIREBASE_FORCE_ADC ? false : isFirebaseStudio();
     const accountEmail = await this.getAuthenticatedUser(skipAutoAuthForStudio);
 
     const isBillingEnabled = projectId ? await checkBillingEnabled(projectId) : false;
